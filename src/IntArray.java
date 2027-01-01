@@ -22,4 +22,5 @@ public class IntArray {
     public void reverse(){for(int i=0,j=size-1;i<j;i++,j--){int t=data[i];data[i]=data[j];data[j]=t;}}
     public void removeDuplicates(){int write=0;for(int read=0;read<size;read++){boolean seen=false;for(int j=0;j<write;j++)if(data[j]==data[read]){seen=true;break;}if(!seen)data[write++]=data[read];}for(int j=write;j<size;j++)data[j]=0;size=write;}
     @Override public String toString(){StringBuilder s=new StringBuilder("[");for(int i=0;i<size;i++){if(i>0)s.append(", ");s.append(data[i]);}return s.append("]").toString();}
+
 }
