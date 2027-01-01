@@ -1,6 +1,7 @@
 public class IntSet {
     private int size;
     private int[] array;
+
     public IntSet() {
         size = 0;
         array = new int[1];
@@ -24,14 +25,26 @@ public class IntSet {
         return l;
     }
 
+    private void ensureCapacity() {
+        if (size == array.length) {
+            int[] larger = new int[array.length * 2];
+            for (int i = 0; i < size; i++) {
+                larger[i] = array[i];
+            }
+            array = larger;
+        }
+    }
+
+    // Merge operations already produce unique elements in ascending order.
+    private void appendSorted(int x) {
+        ensureCapacity();
+        array[size++] = x;
+    }
+
     public void add(int x) {
         int p = lowerBound(x);
         if (p < size && array[p] == x) return;
-        if (size == array.length) {
-            int[] a = new int[array.length * 2];
-            for (int i = 0; i < size; i++) a[i] = array[i];
-            array = a;
-        }
+        ensureCapacity();
         for (int i = size; i > p; i--) array[i] = array[i - 1];
         array[p] = x;
         size++;
@@ -65,10 +78,10 @@ public class IntSet {
         IntSet r = new IntSet();
         int i = 0, j = 0;
         while (i < size || j < that.size) {
-            if (j == that.size || (i < size && array[i] < that.array[j])) r.add(array[i++]);
-            else if (i == size || that.array[j] < array[i]) r.add(that.array[j++]);
+            if (j == that.size || (i < size && array[i] < that.array[j])) r.appendSorted(array[i++]);
+            else if (i == size || that.array[j] < array[i]) r.appendSorted(that.array[j++]);
             else {
-                r.add(array[i]);
+                r.appendSorted(array[i]);
                 i++;
                 j++;
             }
@@ -83,7 +96,7 @@ public class IntSet {
             if (array[i] < that.array[j]) i++;
             else if (array[i] > that.array[j]) j++;
             else {
-                r.add(array[i]);
+                r.appendSorted(array[i]);
                 i++;
                 j++;
             }
@@ -95,7 +108,7 @@ public class IntSet {
         IntSet r = new IntSet();
         int i = 0, j = 0;
         while (i < size) {
-            if (j == that.size || array[i] < that.array[j]) r.add(array[i++]);
+            if (j == that.size || array[i] < that.array[j]) r.appendSorted(array[i++]);
             else if (array[i] > that.array[j]) j++;
             else {
                 i++;
@@ -109,8 +122,8 @@ public class IntSet {
         IntSet r = new IntSet();
         int i = 0, j = 0;
         while (i < size || j < that.size) {
-            if (j == that.size || (i < size && array[i] < that.array[j])) r.add(array[i++]);
-            else if (i == size || that.array[j] < array[i]) r.add(that.array[j++]);
+            if (j == that.size || (i < size && array[i] < that.array[j])) r.appendSorted(array[i++]);
+            else if (i == size || that.array[j] < array[i]) r.appendSorted(that.array[j++]);
             else {
                 i++;
                 j++;
@@ -145,3 +158,4 @@ public class IntSet {
         return s.append("}").toString();
     }
 }
+

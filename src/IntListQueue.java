@@ -1,5 +1,6 @@
 public class IntListQueue implements IntQueue {
     private IntList queue;
+
     IntListQueue() {
         queue = new IntList();
     }
@@ -16,6 +17,9 @@ public class IntListQueue implements IntQueue {
 
     @Override
     public int peek() {
+        if (empty()) {
+            throw new java.util.NoSuchElementException();
+        }
         return queue.get(0);
     }
 
@@ -29,3 +33,4 @@ public class IntListQueue implements IntQueue {
         return queue.toString();
     }
 }
+

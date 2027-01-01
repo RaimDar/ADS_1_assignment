@@ -1,5 +1,6 @@
 public class IntStackQueue implements IntQueue {
-    private IntStack s1, s2;
+    private IntArrayStack s1, s2;
+
     public IntStackQueue() {
         s1 = new IntArrayStack();
         s2 = new IntArrayStack();
@@ -11,7 +12,11 @@ public class IntStackQueue implements IntQueue {
     }
 
     private void prepareOutput() {
-        if (s2.empty()) while (!s1.empty()) s2.push(s1.pop());
+        if (s2.empty()) {
+            while (!s1.empty()) {
+                s2.push(s1.pop());
+            }
+        }
     }
 
     @Override
@@ -35,6 +40,23 @@ public class IntStackQueue implements IntQueue {
 
     @Override
     public String toString() {
-        return "IntStackQueue[front=" + (empty() ? "empty" : peek()) + "]";
+        // Oldest elements are on the output stack, from its top down.
+        int[] input = s1.snapshot();
+        int[] output = s2.snapshot();
+        StringBuilder result = new StringBuilder("[");
+        for (int i = output.length - 1; i >= 0; i--) {
+            if (result.length() > 1) {
+                result.append(", ");
+            }
+            result.append(output[i]);
+        }
+        for (int value : input) {
+            if (result.length() > 1) {
+                result.append(", ");
+            }
+            result.append(value);
+        }
+        return result.append("]").toString();
     }
 }
+
